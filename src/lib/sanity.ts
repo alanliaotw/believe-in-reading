@@ -65,7 +65,7 @@ const PUBLISHED_ARTICLE_FIELDS = `
 const VISIBLE_PUBLISHED_ARTICLE_FILTER = `
   _type == "article" &&
   status == "published" &&
-  (!defined(publishedAt) || publishedAt <= now())
+  (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))
 `
 
 export async function getAllArticles(): Promise<Article[]> {
