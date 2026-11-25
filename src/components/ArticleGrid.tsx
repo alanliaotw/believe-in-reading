@@ -36,6 +36,9 @@ export default function ArticleGrid({ articles }: { articles: Article[] }) {
           <a href="#cooperate" className="flex-none px-5 py-2 rounded-full bg-white text-sm font-bold text-black shadow-lg transition-colors hover:bg-emerald-50">
             合作洽詢
           </a>
+          <Link href="/sustainability-consulting" className="flex-none px-5 py-2 rounded-full border border-emerald-400/60 text-sm font-bold text-emerald-300 transition-colors hover:bg-emerald-500/20">
+            永續顧問
+          </Link>
           <div className="w-[1px] h-6 bg-white/10 flex-none mx-1" />
           {categories.map((cat) => (
             <button key={cat} onClick={() => setActiveCategory(cat)}

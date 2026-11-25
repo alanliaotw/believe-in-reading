@@ -26,6 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: article.category === '關於我們' ? 0.6 : article.category === '人物專訪' ? 0.8 : 0.9,
     })),
     {
+      url: 'https://www.focus-esg.com/sustainability-consulting',
+      lastModified: new Date('2026-11-25'),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: 'https://www.focus-esg.com/gift',
       lastModified: new Date('2026-06-26'),
       priority: 0.7,

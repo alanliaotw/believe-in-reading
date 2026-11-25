@@ -9,8 +9,8 @@ export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: '相信閱讀｜聚焦誌：ESG 永續議題深度媒體',
-  description: '相信閱讀是台灣 ESG 永續議題深度媒體，出版實體雜誌《FOCUS 聚焦誌》於誠品書店各大門市販售。報導碳費、ESG 報告、TNFD 自然風險等永續趨勢，讓複雜議題變成讀得懂的故事。',
-  keywords: '相信閱讀, FOCUS聚焦誌, ESG, 永續, 碳費, 潮永續, 永續列車, 永續媒體',
+  description: '相信閱讀是台灣 ESG 永續議題深度媒體，出版實體雜誌《FOCUS 聚焦誌》於誠品書店各大門市販售。報導碳費、ESG 報告、TNFD 自然風險等永續趨勢，讓複雜議題變成讀得懂的故事，並提供企業永續顧問與 ESG 內容企劃服務。',
+  keywords: '相信閱讀, FOCUS聚焦誌, ESG, 永續, 永續顧問, ESG顧問, 碳費, 潮永續, 永續列車, 永續媒體',
   openGraph: {
     title: '相信閱讀｜聚焦誌 - ESG 永續議題深度媒體',
     description: '把複雜的永續議題，說成你讀得懂的故事',
@@ -41,6 +41,11 @@ const seoSchema = {
         "addressRegion": "臺北市",
         "postalCode": "10558",
         "addressCountry": "TW"
+      },
+      "knowsAbout": ["永續顧問", "ESG 顧問", "永續溝通", "ESG 內容企劃", "永續報告書"],
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": { "@id": "https://www.focus-esg.com/sustainability-consulting#service" }
       },
       "sameAs": [
         "https://www.facebook.com/readnbelieve.focus/",

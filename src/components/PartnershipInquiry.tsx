@@ -20,6 +20,7 @@ const serviceHighlights = [
 ];
 
 const serviceOptions = [
+  "永續顧問諮詢",
   "企業 ESG 內容企劃",
   "永續活動紀錄",
   "永續禮盒",
@@ -50,15 +51,17 @@ const initialInquiryForm: InquiryForm = {
   role: "",
   email: "",
   phone: "",
-  service: serviceOptions[0],
+  service: serviceOptions[1],
   timeline: timelineOptions[3],
   budget: "",
   message: "",
   website: "",
 };
 
-export default function PartnershipInquiry() {
-  const [inquiryForm, setInquiryForm] = useState<InquiryForm>(initialInquiryForm);
+export default function PartnershipInquiry({ defaultService }: { defaultService?: string } = {}) {
+  // 永續顧問頁進來的洽詢，合作項目預設選「永續顧問諮詢」
+  const startingForm: InquiryForm = { ...initialInquiryForm, service: defaultService ?? initialInquiryForm.service };
+  const [inquiryForm, setInquiryForm] = useState<InquiryForm>(startingForm);
   const [copyStatus, setCopyStatus] = useState("");
   const [submitStatus, setSubmitStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -108,7 +111,7 @@ export default function PartnershipInquiry() {
         throw new Error(result.message || '送出失敗，請稍後再試。');
       }
 
-      setInquiryForm(initialInquiryForm);
+      setInquiryForm(startingForm);
       setSubmitStatus(result.message || '已送出，我們會盡快與你聯繫。');
     } catch (error) {
       setSubmitStatus(error instanceof Error ? error.message : '送出失敗，請稍後再試。');

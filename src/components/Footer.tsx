@@ -6,6 +6,11 @@ export default function Footer() {
           <p className="text-white font-bold text-lg mb-1">相信閱讀 Read & Believe</p>
           <p className="text-gray-400 text-sm">ESG 永續議題深度媒體</p>
           <p className="text-gray-500 text-xs mt-2">實體雜誌《FOCUS 聚焦誌》於誠品書店各大門市販售</p>
+          <p className="text-xs mt-3">
+            <a href="/sustainability-consulting" className="text-emerald-300 hover:underline">永續顧問服務</a>
+            <span className="text-gray-600 mx-2">·</span>
+            <a href="/#cooperate" className="text-gray-400 hover:underline">合作洽詢</a>
+          </p>
         </div>
 
         <div className="flex flex-col items-center md:items-end gap-4">
