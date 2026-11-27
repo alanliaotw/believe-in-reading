@@ -36,6 +36,7 @@ export type Article = {
   colorStyle?: string
   publishedAt?: string
   featured?: boolean
+  canonicalUrl?: string
   status: 'published' | 'draft'
   _createdAt: string
 }
@@ -59,6 +60,7 @@ const PUBLISHED_ARTICLE_FIELDS = `
   colorStyle,
   publishedAt,
   featured,
+  canonicalUrl,
   status
 `
 

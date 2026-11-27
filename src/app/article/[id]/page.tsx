@@ -23,7 +23,8 @@ export async function generateMetadata({
 
   return {
     title: `${article.title}｜相信閱讀`,
-    alternates: { canonical: `https://www.focus-esg.com/article/${encodeURIComponent(canonicalKey)}` },
+    // 同步刊在 reading.com.tw 的文章以那邊為正本（老闆 2026-11-27 定案）
+    alternates: { canonical: article.canonicalUrl || `https://www.focus-esg.com/article/${encodeURIComponent(canonicalKey)}` },
     description: article.description || '相信閱讀 ESG 永續議題深度內容',
     openGraph: {
       title: article.title,

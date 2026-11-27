@@ -20,7 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 1,
     },
-    ...articles.map((article) => ({
+    // 正本在 reading.com.tw 的文章不列進本站 sitemap
+    ...articles.filter((article) => !article.canonicalUrl).map((article) => ({
       url: `https://www.focus-esg.com/article/${article.slug?.current || article._id}`,
       lastModified: new Date(article.publishedAt || article._createdAt),
       priority: article.category === '關於我們' ? 0.6 : article.category === '人物專訪' ? 0.8 : 0.9,

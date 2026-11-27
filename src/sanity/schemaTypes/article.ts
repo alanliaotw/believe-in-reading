@@ -148,6 +148,13 @@ export const articleType = defineType({
       group: 'publish',
     }),
     defineField({
+      name: 'canonicalUrl',
+      title: '正本網址（選填）',
+      type: 'url',
+      description: '同一篇也刊在 reading.com.tw 時填那邊的網址：Google 會以那篇為正本，本站這篇不放進 sitemap。沒有就留空。',
+      group: 'publish',
+    }),
+    defineField({
       name: 'featured',
       title: '首頁精選',
       type: 'boolean',
