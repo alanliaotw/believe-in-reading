@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { getArticleBySlugOrId } from '@/lib/sanity'
+import { getArticleBySlugOrId, getRelatedArticles } from '@/lib/sanity'
 import { isCoverFromBody, resolveArticleCover } from '@/lib/articleCovers'
 import SanityPortableText from '@/components/SanityPortableText'
+import ShareBar from '@/components/ShareBar'
 
 export async function generateMetadata({
   params,
@@ -30,6 +31,14 @@ export async function generateMetadata({
       title: article.title,
       description: article.description || '相信閱讀 ESG 永續議題深度內容',
       type: 'article',
+      url: `/article/${encodeURIComponent(canonicalKey)}`,
+      siteName: '聚焦誌 Focus Journal',
+      locale: 'zh_TW',
+      publishedTime: article.publishedAt || article._createdAt,
+      modifiedTime: article._updatedAt || article.publishedAt || article._createdAt,
+      section: article.category,
+      // 分享到 LINE／Facebook 時的預覽圖（原本文章頁沒有，分享出去沒有圖）
+      images: [{ url: resolveArticleCover(article, 1200), alt: article.title }],
     },
   }
 }
@@ -95,23 +104,42 @@ export default async function ArticlePage({
     description: article.description || '相信閱讀 ESG 永續議題深度內容',
     image: resolveArticleCover(article),
     datePublished: publishDate,
-    dateModified: publishDate,
+    dateModified: article._updatedAt && article._updatedAt > publishDate ? article._updatedAt : publishDate,
+    articleSection: article.category,
     inLanguage: 'zh-TW',
     mainEntityOfPage: articleUrl,
     url: articleUrl,
-    author: { '@id': 'https://www.focus-esg.com/#organization' },
-    publisher: { '@id': 'https://www.focus-esg.com/#organization' },
+    // 組織資料只寫在首頁，文章頁要自己帶名稱與 logo，Google 才認得出發布者
+    author: { '@type': 'Organization', '@id': 'https://www.focus-esg.com/#organization', name: '聚焦誌 Focus Journal', url: 'https://www.focus-esg.com' },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://www.focus-esg.com/#organization',
+      name: '聚焦誌 Focus Journal',
+      url: 'https://www.focus-esg.com',
+      logo: { '@type': 'ImageObject', url: 'https://www.focus-esg.com/brand-logo.png' },
+    },
     // 聚焦誌分類的文章屬於雜誌本體，其餘分類是網站自有內容，不掛在期刊底下。
     ...(article.category === '聚焦誌'
       ? { isPartOf: { '@id': 'https://www.focus-esg.com/#periodical' } }
       : {}),
   }
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://www.focus-esg.com' },
+      { '@type': 'ListItem', position: 2, name: article.title, item: articleUrl },
+    ],
+  }
+
+  const related = await getRelatedArticles(article.category, article._id)
+
   return (
     <main className="relative min-h-screen bg-black text-white font-sans">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbSchema]).replace(/</g, '\\u003c') }}
       />
       <div className="fixed inset-0 z-0 opacity-20">
         <video autoPlay muted loop playsInline className="h-full w-full object-cover">
@@ -170,7 +198,37 @@ export default async function ArticlePage({
               </a>
             </div>
           )}
+
+          <ShareBar url={articleUrl} title={article.title} />
         </article>
+
+        {related.length > 0 && (
+          <section className="mt-16 border-t border-white/10 pt-10">
+            <h2 className="text-xl font-bold mb-6">延伸閱讀</h2>
+            <div className="grid gap-6 sm:grid-cols-3">
+              {related.map((item) => (
+                <Link
+                  key={item._id}
+                  href={`/article/${encodeURIComponent(item.slug?.current || item._id)}`}
+                  className="group block"
+                >
+                  <div className="rounded-xl overflow-hidden aspect-video bg-gray-900 mb-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={resolveArticleCover(item, 600)}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <p className="text-xs text-emerald-400 mb-1">{item.category}</p>
+                  <h3 className="text-sm font-bold leading-6 group-hover:text-emerald-300">{item.title}</h3>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   )

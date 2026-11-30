@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: './',
   },
+  // 允許 Google 用大圖、完整摘要顯示（Discover 推薦欄要大圖才會推）；/studio 由 next-sanity 自己設 noindex
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
   openGraph: {
     title: '聚焦誌 Focus Journal｜相信閱讀官方網站',
     description: '引領永續思維的深度媒體',

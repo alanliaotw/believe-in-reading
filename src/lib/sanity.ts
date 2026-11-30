@@ -39,11 +39,13 @@ export type Article = {
   canonicalUrl?: string
   status: 'published' | 'draft'
   _createdAt: string
+  _updatedAt?: string
 }
 
 const PUBLISHED_ARTICLE_FIELDS = `
   _id,
   _createdAt,
+  _updatedAt,
   category,
   title,
   slug,
@@ -88,4 +90,22 @@ export async function getArticleBySlugOrId(key: string): Promise<Article | null>
     `*[${VISIBLE_PUBLISHED_ARTICLE_FILTER} && (slug.current == $key || _id == $key)][0] { ${PUBLISHED_ARTICLE_FIELDS} }`,
     { key }
   )
+}
+
+/** 延伸閱讀：同分類、本站自己的文章優先（正本在 reading.com.tw 的不挑，連結才幫得到本站收錄），不足再用其他分類補 */
+export async function getRelatedArticles(category: string, excludeId: string, limit = 3): Promise<Article[]> {
+  const fields = `_id, _createdAt, category, title, slug, description, imageUrl, publishedAt, status,
+    "body": body[_type == "image"][0...1] { _type, "assetUrl": asset->url }`
+  const order = `order(coalesce(publishedAt, _createdAt) desc)`
+  const base = `${VISIBLE_PUBLISHED_ARTICLE_FILTER} && _id != $excludeId && !defined(canonicalUrl)`
+  const same: Article[] = await sanityClient.fetch(
+    `*[${base} && category == $category] | ${order} [0...$limit] { ${fields} }`,
+    { category, excludeId, limit }
+  )
+  if (same.length >= limit) return same
+  const others: Article[] = await sanityClient.fetch(
+    `*[${base} && category != $category] | ${order} [0...$limit] { ${fields} }`,
+    { category, excludeId, limit }
+  )
+  return [...same, ...others].slice(0, limit)
 }
