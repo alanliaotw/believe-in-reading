@@ -47,9 +47,12 @@ const seoSchema = {
         "@type": "Offer",
         "itemOffered": { "@id": "https://www.focus-esg.com/sustainability-consulting#service" }
       },
+      "disambiguatingDescription": "相信閱讀國際股份有限公司經營的台灣媒體，發行實體雜誌《FOCUS 聚焦誌》並舉辦「永續列車」系列論壇；不是 2007 年出版的同名書籍《相信閱讀》。",
       "sameAs": [
+        "https://reading.com.tw",
         "https://www.facebook.com/readnbelieve.focus/",
-        "https://www.instagram.com/read.n.believe/"
+        "https://www.instagram.com/read.n.believe/",
+        "https://www.youtube.com/@read.and.believe"
       ]
     },
     {

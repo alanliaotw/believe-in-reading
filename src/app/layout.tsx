@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   keywords: '聚焦誌, FOCUS聚焦誌, 聚焦誌官方, 相信閱讀, ESG報導, 永續發展, 環境工程',
   alternates: {
     canonical: './',
+    types: { 'application/rss+xml': '/feed.xml' },
   },
   // 允許 Google 用大圖、完整摘要顯示（Discover 推薦欄要大圖才會推）；/studio 由 next-sanity 自己設 noindex
   robots: {
